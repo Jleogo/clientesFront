@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand" href="#">
+      <img src="https://i.pinimg.com/736x/31/7e/06/317e06872fa113652429b22ee1702a24.jpg" alt="Logo" height="40" class="d-inline-block align-text-top">
+      Banco Azteca
+    </a>
+
+    <!-- Botón para móvil -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+      aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/cliente" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Crear Cliente</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/clientes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Lista Clientes</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-outline-light ms-3" href="https://www.bancoazteca.com.mx/ayuda/linea-azteca.html" target="_blank" rel="noopener noreferrer">Contáctanos</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+

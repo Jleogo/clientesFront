@@ -1,0 +1,105 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Crear Cliente</h4>
+        </div>
+
+        <div class="card-body">
+            <!-- Mensaje de éxito -->
+            <div *ngIf="mensajeExito" class="alert alert-success" role="alert">
+            {{ mensajeExito }}
+            </div>
+
+            <!-- Mensaje de error -->
+            <div *ngIf="mensajeError" class="alert alert-danger" role="alert">
+            {{ mensajeError }}
+            </div>
+          <form (ngSubmit)="onSubmit(clienteForm)" #clienteForm="ngForm">
+
+            <!-- Nombre -->
+            <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" class="form-control"
+                    [(ngModel)]="cliente.nombre"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$"
+                    #nombre="ngModel">
+
+            <div class="text-danger mt-1" *ngIf="nombre.invalid && nombre.touched">
+                <small *ngIf="nombre.errors?.['required']">El nombre es obligatorio.</small>
+                <small *ngIf="nombre.errors?.['minlength']">Debe tener al menos 3 caracteres.</small>
+                <small *ngIf="nombre.errors?.['maxlength']">No puede superar los 50 caracteres.</small>
+                <small *ngIf="nombre.errors?.['pattern']">Solo se permiten letras y espacios.</small>
+            </div>
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="mb-3">
+            <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento:</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control"
+                    [(ngModel)]="cliente.fechaNacimiento" required #fecha="ngModel">
+
+            <div class="text-danger mt-1" *ngIf="fecha.invalid && fecha.touched">
+                <small *ngIf="fecha.errors?.['required']">La fecha de nacimiento es obligatoria.</small>
+            </div>
+
+            <div class="text-danger mt-1" *ngIf="!esFechaValida(cliente.fechaNacimiento) && fecha.touched">
+                <small>La fecha de nacimiento no puede ser mayor a hoy.</small>
+            </div>
+            </div>
+
+            <!-- Celular -->
+            <div class="mb-3">
+            <label for="celular" class="form-label">Celular:</label>
+            <input type="text" id="celular" name="celular" class="form-control"
+                    [(ngModel)]="cliente.celular"
+                    required
+                    minlength="10"
+                    maxlength="10"
+                    pattern="^[0-9]+$"
+                    #celular="ngModel">
+
+            <div class="text-danger mt-1" *ngIf="celular.invalid && celular.touched">
+                <small *ngIf="celular.errors?.['required']">El celular es obligatorio.</small>
+                <small *ngIf="celular.errors?.['minlength']">Debe tener al menos 10 dígitos.</small>
+                <small *ngIf="celular.errors?.['maxlength']">No puede tener más de 10 dígitos.</small>
+                <small *ngIf="celular.errors?.['pattern']">Solo se permiten números.</small>
+            </div>
+            </div>
+
+            <!-- Correo electrónico -->
+            <div class="mb-3">
+            <label for="correoElectronico" class="form-label">Correo Electrónico:</label>
+            <input type="email" id="correoElectronico" name="correoElectronico" class="form-control"
+                    [(ngModel)]="cliente.correoElectronico"
+                    required
+                    maxlength="100"
+                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                    #correo="ngModel">
+
+            <div class="text-danger mt-1" *ngIf="correo.invalid && correo.touched">
+                <small *ngIf="correo.errors?.['required']">El correo es obligatorio.</small>
+                <small *ngIf="correo.errors?.['maxlength']">No puede superar los 100 caracteres.</small>
+                <small *ngIf="correo.errors?.['pattern']">Ingrese un correo electrónico válido.</small>
+            </div>
+            </div>
+
+            <!-- Botón -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success" [disabled]="clienteForm.invalid">
+                Crear Cliente
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
